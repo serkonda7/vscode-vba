@@ -84,6 +84,9 @@ jobs:
       - create-release
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
     steps:
       - name: Download artifact
         uses: actions/download-artifact@v8
@@ -94,7 +97,7 @@ jobs:
         name: Publish to VS Code Marketplace
         uses: HaaLeo/publish-vscode-extension@v2
         with:
-          pat: ${{ secrets.VSCE_PAT }}
+          trustedPublishing: true
           registryUrl: https://marketplace.visualstudio.com
           extensionFile: ${{ env.VSIX_FILE }}
 
