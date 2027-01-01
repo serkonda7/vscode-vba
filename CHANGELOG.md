@@ -1,4 +1,12 @@
 # Changelog
+## 1.2.3
+_2027-01-01_
+
+- Update dependencies and Bun to 1.5.0
+- ci: switch VS Code Marketplace publishing to trusted publishing
+- docs: update readme and maintainer notes
+
+
 ## 1.2.2
 _2026-10-12_
 
